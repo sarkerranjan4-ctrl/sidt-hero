@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Embedding in Training Models · SIDT Group 15</title>
+<meta name="description" content="SIDT (CS1929) Group 15 jury presentation, RV University: a survey of 30 journal papers on vector embeddings and a plan to compare their training objectives.">
+<link rel="icon" href="../assets/rvu-logo-indigo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+<main class="viewport" aria-live="polite">
+<div class="stage" id="stage">
+
+<!-- ───────────── 1 · Cover ───────────── -->
+<section class="slide dark" id="cover" data-presenter="Dibyanishant (about 20 seconds)" aria-label="Slide 1: Vector Embedding in Training Models">
+  <img class="logo logo-lg" src="../assets/rvu-logo-white.png" alt="RV University">
+  <div class="enter cover">
+    <h1 class="cover-title">Vector Embedding in Training Models</h1>
+    <p class="cover-sub">Embeddings and representations in learning models: a survey of 30 journal papers and a plan to compare their training objectives</p>
+    <p class="cover-course">Structured Innovation with Design Thinking (CS1929) Project</p>
+    <dl class="cover-team">
+      <div><dt>Dibyanishant Sharma Sarker</dt><dd>2RUA26CSE0034</dd></div>
+      <div><dt>Shamit S Dev</dt><dd>2RUA26CSE0120</dd></div>
+      <div><dt>Rohan K Sahoo</dt><dd>2RUA26CSE0102</dd></div>
+      <div><dt>Vankadari Partha Sai</dt><dd>2RUA26CSE0145</dd></div>
+    </dl>
+    <p class="cover-meta">Group 15 · Computer Science and Engineering, RV University Mysuru · Faculty In-charge: Dr. Prasad M</p>
+  </div>
+  <template class="notes">
+    <p>Good morning everyone. We are Group 15, and our SIDT project is titled “Vector Embedding in Training Models”. I am Dibyanishant, and with me are Shamit, Rohan and Vankadari. Our project was guided by Dr. Prasad M.</p>
+    <p>In this presentation we will explain what vector embeddings are, what we found by surveying thirty journal papers, the problems we identified, and the method we propose to solve them.</p>
+  </template>
+</section>
+
+<!-- ───────────── 2 · Outline ───────────── -->
+<section class="slide light" id="outline" data-presenter="Dibyanishant (about 25 seconds)" aria-label="Slide 2: Four parts, four presenters">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Four parts, four presenters</h2>
+  <div class="enter body grid-4 parts">
+    <article class="card part">
+      <span class="dot c1">1</span>
+      <h3>Introduction</h3>
+      <p class="range">Slides 1–4</p>
+      <p>What a vector embedding is, and why the training objective decides what it means</p>
+      <p class="who">Dibyanishant Sharma Sarker</p>
+    </article>
+    <article class="card part">
+      <span class="dot c2">2</span>
+      <h3>The survey</h3>
+      <p class="range">Slides 5–7</p>
+      <p>Thirty journal papers, one common notation and five families of training objectives</p>
+      <p class="who">Shamit S Dev</p>
+    </article>
+    <article class="card part">
+      <span class="dot c3">3</span>
+      <h3>Problem and method</h3>
+      <p class="range">Slides 8–11</p>
+      <p>What the literature leaves unresolved, our objectives and the step-by-step methodology</p>
+      <p class="who">Rohan K Sahoo</p>
+    </article>
+    <article class="card part">
+      <span class="dot c4">4</span>
+      <h3>Impact and conclusion</h3>
+      <p class="range">Slides 12–15</p>
+      <p>Advantages, disadvantages, applications, future scope and conclusion</p>
+      <p class="who">Vankadari Partha Sai</p>
+    </article>
+  </div>
+  <template class="notes">
+    <p>Our presentation has four parts, and each of us will present one.</p>
+    <p>I will introduce vector embeddings and explain why the way they are trained matters. Shamit will then describe our survey of thirty journal papers and the common framework we used to compare them. Rohan will present the problems we found, our objectives and our methodology. Finally, Vankadari will cover the advantages, disadvantages, applications and future scope, and conclude.</p>
+  </template>
+</section>
+
+<!-- ───────────── 3 · Embedding ───────────── -->
+<section class="slide light" id="embedding" data-presenter="Dibyanishant (about 1 minute)" aria-label="Slide 3: What is a vector embedding?">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">What is a vector embedding?</h2>
+  <div class="enter body">
+    <p class="lede">An encoder turns each item into a short list of numbers, learned so that related items lie close together and unrelated items lie far apart.</p>
+    <ol class="pipeline" id="pipeline">
+      <li class="card stage-card">
+        <div class="sc-head"><span class="dot c1">1</span><p class="label">Raw input x</p></div>
+        <h3 class="serif">Image, text, speech, graph</h3>
+        <p class="sc-text">Also faces, time series, clinical records</p>
+        <div class="sc-demo" data-step="input"></div>
+      </li>
+      <li class="card stage-card">
+        <div class="sc-head"><span class="dot c2">2</span><p class="label">Encoder f</p></div>
+        <h3 class="serif">A learned network</h3>
+        <p class="sc-text">CNN, transformer, graph network</p>
+        <div class="sc-demo" data-step="encoder"></div>
+      </li>
+      <li class="card stage-card is-key">
+        <div class="sc-head"><span class="dot c3">3</span><p class="label">Embedding z = f(x)</p></div>
+        <h3 class="serif">A point in vector space</h3>
+        <p class="sc-text">Distance and direction carry meaning</p>
+        <div class="sc-demo" data-step="vector"></div>
+      </li>
+      <li class="card stage-card">
+        <div class="sc-head"><span class="dot c4">4</span><p class="label">Downstream use</p></div>
+        <h3 class="serif">Search, classify, transfer</h3>
+        <p class="sc-text">Done with simple geometry</p>
+        <div class="sc-demo" data-step="use"></div>
+      </li>
+    </ol>
+    <div class="demo-bar">
+      <span class="illus">Illustration</span>
+      <span class="demo-hint">Made-up vectors, not model output</span>
+      <button type="button" class="demo-btn" id="encode-next">Encode the next example</button>
+    </div>
+  </div>
+  <template class="notes">
+    <p>Machine learning models rarely work on raw data directly. Older systems used hand-crafted features, such as edge histograms or word counts, which experts designed for one task and which worked poorly on the next.</p>
+    <p>Representation learning replaces these with an encoder that is learned from data. The encoder maps each item, whether an image, a sentence, a speech clip, a node in a network or a patient record, to a vector embedding: a point in a space where distance and direction carry meaning.</p>
+    <p><em>[Point along the pipeline]</em> So the pipeline is: raw input, the encoder, the embedding, and then a downstream use. Once data is in this space, tasks like search, classification and clustering can be done with simple geometry, and an embedding learned on one large dataset can be reused for a new task with very little labelled data.</p>
+  </template>
+</section>
+
+<!-- ───────────── 4 · Objective ───────────── -->
+<section class="slide light" id="objective" data-presenter="Dibyanishant (about 1 minute 15 seconds)" aria-label="Slide 4: The training objective decides what the vector means">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">The training objective decides what the vector means</h2>
+  <div class="enter body demo-layout">
+    <div class="obj-list" role="radiogroup" aria-label="Training objective shown in the plot">
+      <article class="card obj is-selected" role="radio" aria-checked="true" tabindex="0" data-obj="A">
+        <span class="dot c1">A</span>
+        <div class="obj-text">
+          <h3>Rebuild the input</h3>
+          <p>The encoder keeps whatever it needs to rebuild the input, including noise.</p>
+          <p class="cite">Autoencoders [1], [2]</p>
+        </div>
+      </article>
+      <article class="card obj" role="radio" aria-checked="false" tabindex="-1" data-obj="B">
+        <span class="dot c2">B</span>
+        <div class="obj-text">
+          <h3>Recover a corrupted or hidden part</h3>
+          <p>The encoder learns robustness and context, because it must fill in what is missing.</p>
+          <p class="cite">Denoising [2], HuBERT [10]</p>
+        </div>
+      </article>
+      <article class="card obj" role="radio" aria-checked="false" tabindex="-1" data-obj="C">
+        <span class="dot c4">C</span>
+        <div class="obj-text">
+          <h3>Pull matches close, push others apart</h3>
+          <p>The encoder learns similarity directly, from pairs that should or should not match.</p>
+          <p class="cite">AM-Softmax [15], contrastive [21]</p>
+        </div>
+      </article>
+    </div>
+    <figure class="demo-panel">
+      <div class="demo-top">
+        <span class="illus">Illustration</span>
+        <ul class="legend" aria-label="Legend">
+          <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><circle r="11" class="k0"/></svg>cat</li>
+          <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-10" y="-10" width="20" height="20" class="k1"/></svg>dog</li>
+          <li><svg viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0 -12 L12 10 L-12 10 Z" class="k2"/></svg>bird</li>
+        </ul>
+      </div>
+      <svg class="plot" id="scatter" viewBox="0 0 600 400" role="img" aria-label="Fifteen example embeddings in two dimensions"></svg>
+      <figcaption class="demo-caption" id="scatter-caption" aria-live="polite"></figcaption>
+    </figure>
+    <p class="takeaway"><strong>Same encoder, different objective: a different embedding.</strong> Each subfield writes its objective in its own notation, so this shared structure is easy to miss.</p>
+  </div>
+  <template class="notes">
+    <p>The key point of our project is this: the vector is not given to the model, it is learned, and what it ends up representing depends on the objective used to train it.</p>
+    <p><em>[Card A]</em> An encoder trained to rebuild its input keeps whatever is needed to rebuild it, including noise.</p>
+    <p><em>[Card B]</em> One trained to recover a corrupted or masked input learns robustness and context, because it has to fill in what is missing.</p>
+    <p><em>[Card C]</em> One trained to pull matching pairs together and push other pairs apart learns similarity directly.</p>
+    <p>So the same architecture can produce very different embeddings, and an embedding that does well on one benchmark may encode features that are useless for another task. Because each research area writes these objectives in different notation, the common structure is easy to miss.</p>
+    <p>That is what our survey set out to examine. I will now hand over to Shamit, who will explain how we did the survey.</p>
+  </template>
+</section>
+
+<!-- ───────────── 5 · Survey ───────────── -->
+<section class="slide light" id="survey" data-presenter="Shamit (about 1 minute)" aria-label="Slide 5: Thirty journal papers, published 2010–2025">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Thirty journal papers, published 2010–2025</h2>
+  <div class="enter body split">
+    <div class="survey-left">
+      <h3 class="sub">Selection criteria</h3>
+      <ol class="steps">
+        <li><span class="dot c1">1</span><p>Full journal articles only, not conference papers or preprints</p></li>
+        <li><span class="dot c2">2</span><p>Journal indexed in Scopus and the Web of Science SCIE</p></li>
+        <li><span class="dot c3">3</span><p>At most one paper per journal</p></li>
+      </ol>
+      <h3 class="sub">What the papers are</h3>
+      <p>20 propose a new method · 2 are empirical comparison studies · 8 are reviews or surveys</p>
+    </div>
+    <div class="stats">
+      <div class="card stat"><span class="figure f1">30</span><p>peer-reviewed journal papers</p></div>
+      <div class="card stat"><span class="figure f2">30</span><p>different journals, one paper each</p></div>
+      <div class="card stat"><span class="figure f3">10</span><p>thematic clusters</p></div>
+      <div class="card stat"><span class="figure f4">9</span><p>data types, from images to clinical records</p></div>
+    </div>
+  </div>
+  <template class="notes">
+    <p>Thank you, Dibyanishant. I will explain how we carried out our survey.</p>
+    <p>We analysed thirty peer-reviewed journal papers published between 2010 and 2025. We used three selection criteria: each had to be a full journal article, not a conference paper or preprint; the journal had to be indexed in Scopus and the Web of Science; and we took at most one paper per journal. That means our thirty papers come from thirty different journals and research communities.</p>
+    <p>Of these, twenty propose a specific method, two are empirical comparison studies and eight are reviews or surveys.</p>
+    <p>We grouped them into ten clusters, including foundations of representation learning, graph embedding, cross-modal retrieval, speech, face recognition, contrastive learning and text embeddings. Together they cover nine data types: images, text, speech, graphs, faces, time series, hyperspectral data, clinical records and Web services.</p>
+  </template>
+</section>
+
+<!-- ───────────── 6 · Notation ───────────── -->
+<section class="slide light" id="notation" data-presenter="Shamit (about 1 minute)" aria-label="Slide 6: One common notation for every objective">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">One common notation for every objective</h2>
+  <div class="enter body">
+    <div class="grid-3">
+      <article class="card notation">
+        <header><span class="dot c1">1</span><h3>Encoder</h3></header>
+        <p class="formula">z = f(x)</p>
+        <p>maps an input x to an embedding z</p>
+      </article>
+      <article class="card notation">
+        <header><span class="dot c2">2</span><h3>Similarity</h3></header>
+        <p class="formula">s(z<sub>i</sub>, z<sub>j</sub>)</p>
+        <p>compares two embeddings by distance or angle</p>
+      </article>
+      <article class="card notation">
+        <header><span class="dot c3">3</span><h3>Loss</h3></header>
+        <p class="formula">L</p>
+        <p>says which pairs should be close and which far apart</p>
+      </article>
+    </div>
+    <h3 class="sub signal-head">The training signal that defines “close”</h3>
+    <ul class="chips">
+      <li>the input itself</li>
+      <li>a corrupted copy</li>
+      <li>a masked part</li>
+      <li>a graph neighbour</li>
+      <li>a paired sample from another modality</li>
+      <li>a class label</li>
+      <li>a pseudo-label</li>
+    </ul>
+  </div>
+  <template class="notes">
+    <p>To compare papers from such different areas, we rewrote every training objective in one common notation.</p>
+    <p><em>[Point to the cards]</em> An encoder f maps an input x to an embedding z. A similarity function s compares two embeddings. And a loss L says which pairs should be close and which should be far apart.</p>
+    <p><em>[Point to the chips]</em> What really changes from one paper to the next is the training signal, the thing that decides which pairs count as close. It can be the input itself, a corrupted copy of it, a masked part, a neighbour in a graph, a matching sample from another modality such as an image and its caption, a class label, or a pseudo-label made by clustering.</p>
+    <p>Once every paper is written this way, we can see which stage each paper changes and which stage it keeps fixed.</p>
+  </template>
+</section>
+
+<!-- ───────────── 7 · Families ───────────── -->
+<section class="slide light" id="families" data-presenter="Shamit (about 1 minute 15 seconds)" aria-label="Slide 7: Five families of training objectives">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Five families of training objectives</h2>
+  <div class="enter body demo-layout fam-layout">
+    <ol class="rows">
+      <li class="row"><span class="dot c1">1</span><h3>Reconstruction</h3><p>The input, or a clean copy of a corrupted input</p><p class="cite">[1], [2], [13]</p></li>
+      <li class="row"><span class="dot c2">2</span><h3>Masked or contextual prediction</h3><p>Hidden speech frames, nearby codes in a record</p><p class="cite">[7], [10], [19]</p></li>
+      <li class="row"><span class="dot c3">3</span><h3>Graph structure preservation</h3><p>Neighbours and communities in a network</p><p class="cite">[5], [6], [25], [30]</p></li>
+      <li class="row"><span class="dot c4">4</span><h3>Margin and contrastive similarity</h3><p>Class labels, augmented views of one sample</p><p class="cite">[15], [20], [21], [27]</p></li>
+      <li class="row"><span class="dot c5">5</span><h3>Cross-modal alignment and hashing</h3><p>Matching image–text pairs, shared binary codes</p><p class="cite">[8], [9], [12], [29]</p></li>
+    </ol>
+    <figure class="demo-panel">
+      <div class="demo-top">
+        <span class="illus">Illustration</span>
+        <span class="demo-hint">Click two words</span>
+      </div>
+      <svg class="plot" id="cosine" viewBox="0 0 600 400" role="group" aria-label="Seven example word vectors; select two to compare"></svg>
+      <div class="cos-readout" aria-live="polite">
+        <p class="cos-pair" id="cos-pair"></p>
+        <p class="cos-value"><span class="cos-label">cosine similarity</span> <b id="cos-value"></b> <span class="cos-verdict" id="cos-verdict"></span></p>
+      </div>
+    </figure>
+    <p class="takeaway">Methods that look unrelated in their own fields are variations on one structure: an encoder, a similarity function and a rule for which pairs are close.</p>
+  </div>
+  <template class="notes">
+    <p>When we rewrote all thirty objectives this way, most of them fell into just five families.</p>
+    <p><em>[Go row by row, briefly]</em></p>
+    <p>Reconstruction, where the model learns by rebuilding its input, as in autoencoders and denoising autoencoders.</p>
+    <p>Masked or contextual prediction, where part of the input is hidden and the model must predict it. HuBERT does this for speech, and skip-gram models do it for medical codes.</p>
+    <p>Graph structure preservation, where nodes that are connected in a network should have similar embeddings.</p>
+    <p>Margin-based and contrastive similarity, used in face verification and contrastive learning, where matching samples are pulled together and others pushed apart.</p>
+    <p>And cross-modal alignment and hashing, where images and text are mapped into a shared space or into compact binary codes for fast search.</p>
+    <p>The main finding of the survey is that these methods, which look unrelated, are variations on one structure. The choice of training signal largely decides what an embedding represents. I will now hand over to Rohan, who will explain the problems we found.</p>
+  </template>
+</section>
+
+<!-- ───────────── 8 · Problems ───────────── -->
+<section class="slide light" id="problems" data-presenter="Rohan (about 1 minute)" aria-label="Slide 8: What the literature leaves unresolved">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">What the literature leaves unresolved</h2>
+  <div class="enter body">
+    <ol class="problems">
+      <li class="card prob"><span class="dot c1">1</span><div><h3>Fragmented notation</h3><p>Each subfield writes objectives its own way</p></div></li>
+      <li class="card prob"><span class="dot c2">2</span><div><h3>Training signal rarely isolated</h3><p>Encoder, objective and data change together</p></div></li>
+      <li class="card prob"><span class="dot c3">3</span><div><h3>Judged by downstream accuracy alone</h3><p>Little analysis of what the vectors encode</p></div></li>
+      <li class="card prob"><span class="dot c4">4</span><div><h3>Sensitive settings</h3><p>Margin, temperature and noise level tuned per dataset</p></div></li>
+      <li class="card prob"><span class="dot c5">5</span><div><h3>Unreliable supervision</h3><p>Noisy labels, pseudo-labels, unpaired data</p></div></li>
+      <li class="card prob"><span class="dot c6">6</span><div><h3>Local versus global structure</h3><p>Neighbour-based encoders lose wider context</p></div></li>
+      <li class="card prob"><span class="dot c1">7</span><div><h3>Weak transfer across domains</h3><p>Natural to medical images, lab to real-world faces</p></div></li>
+      <li class="card prob"><span class="dot c2">8</span><div><h3>Cost rarely reported</h3><p>Billion-parameter models, billion-vector search</p></div></li>
+      <li class="card prob"><span class="dot c3">9</span><div><h3>Narrow evidence</h3><p>Few datasets, often one language or domain</p></div></li>
+      <li class="card prob"><span class="dot c4">10</span><div><h3>Low interpretability</h3><p>Individual dimensions carry no assigned meaning</p></div></li>
+    </ol>
+  </div>
+  <template class="notes">
+    <p>Thank you, Shamit. While reviewing the thirty papers, we recorded the limitations each one reported. Each of these ten problems appeared in several papers, across different data types and fields.</p>
+    <p>I will highlight the most important ones.</p>
+    <p>First, fragmented notation: every subfield writes its objective differently, so equivalent ideas look unrelated.</p>
+    <p>Second, the training signal is rarely tested on its own. Papers change the encoder, the objective and the data at the same time, so we cannot tell what caused an improvement.</p>
+    <p>Third, embeddings are judged almost only by downstream accuracy on a few benchmarks, with little analysis of what the vectors actually capture.</p>
+    <p>Fourth, results depend on settings like the margin or temperature, which are tuned separately for each dataset.</p>
+    <p>The others include noisy supervision, weak transfer between domains, the cost of training and search rarely being reported, narrow evidence from one language or domain, and the fact that embeddings are hard to interpret.</p>
+  </template>
+</section>
+
+<!-- ───────────── 9 · Gap ───────────── -->
+<section class="slide light" id="gap" data-presenter="Rohan (about 50 seconds)" aria-label="Slide 9: Research gap and objectives">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Research gap and objectives</h2>
+  <div class="enter body split split-even">
+    <div class="card panel-dark">
+      <h3 class="panel-label">Research gap</h3>
+      <p class="panel-statement">No surveyed work writes embedding objectives in one framework and compares them under identical conditions.</p>
+      <p class="panel-support">So the effect of the training signal, apart from the encoder, the data and the settings, has never been measured directly.</p>
+    </div>
+    <div>
+      <h3 class="sub">Our objectives</h3>
+      <ol class="steps steps-tight">
+        <li><span class="dot c1">1</span><p>Review 30 studies across nine data types</p></li>
+        <li><span class="dot c2">2</span><p>Rewrite every objective in one common notation</p></li>
+        <li><span class="dot c3">3</span><p>Group them into families and list their limitations</p></li>
+        <li><span class="dot c4">4</span><p>Compare one objective per family under identical conditions</p></li>
+        <li><span class="dot c5">5</span><p>Measure sensitivity to the main settings</p></li>
+        <li><span class="dot c6">6</span><p>Evaluate intrinsic quality, downstream accuracy and cost</p></li>
+        <li><span class="dot c1">7</span><p>Derive design principles for choosing an objective</p></li>
+      </ol>
+    </div>
+  </div>
+  <template class="notes">
+    <p>Taken together, these problems point to one research gap. <em>[Read the statement on the left]</em> No work in our survey writes the training objectives of embedding methods in one framework and compares them under identical conditions. So the effect of the training signal itself, separate from the encoder, the data and the settings, has never been measured directly.</p>
+    <p><em>[Right side]</em> Our objectives follow from this gap. First, review the thirty studies; second, rewrite every objective in one notation; third, group them into families. Then, compare one representative objective from each family under identical conditions, measure how sensitive each is to its settings, evaluate them on intrinsic quality, downstream accuracy and cost, and finally derive design principles for choosing an objective for a new task.</p>
+  </template>
+</section>
+
+<!-- ───────────── 10 · Method ───────────── -->
+<section class="slide light" id="method" data-presenter="Rohan (about 1 minute)" aria-label="Slide 10: Two phases, seven steps">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Two phases, seven steps</h2>
+  <div class="enter body stack">
+    <div class="grid-2 grow">
+      <article class="card phase">
+        <h3 class="sub">Phase 1 · Structured survey</h3>
+        <ol class="steps steps-card">
+          <li><span class="dot c1">1</span><p>Select 30 journal papers (2010–2025), one per journal</p></li>
+          <li><span class="dot c2">2</span><p>Record input, encoder, objective, use and limitation for each</p></li>
+          <li><span class="dot c3">3</span><p>Rewrite every objective in one notation: z = f(x), s, L</p></li>
+          <li><span class="dot c4">4</span><p>Group into families and combine the limitations into problem statements</p></li>
+        </ol>
+      </article>
+      <article class="card phase">
+        <h3 class="sub">Phase 2 · Controlled comparison</h3>
+        <ol class="steps steps-card">
+          <li><span class="dot c5">5</span><p>For each family: implement one objective with a common encoder, data and training budget; vary one setting at a time; evaluate</p></li>
+          <li><span class="dot c6">6</span><p>Repeat until every family has been tested</p></li>
+          <li><span class="dot c1">7</span><p>Compare across families; derive design principles and a reusable evaluation protocol</p></li>
+        </ol>
+      </article>
+    </div>
+    <div class="grid-2 io">
+      <p><strong>Input:</strong> 30 journal papers, public benchmark datasets, open-source tools</p>
+      <p><strong>Output:</strong> a common framework, measured comparisons, design principles</p>
+    </div>
+  </div>
+  <template class="notes">
+    <p>Our methodology has two phases and seven steps.</p>
+    <p><em>[Left card]</em> Phase one is the structured survey, which we have completed and reported. We selected thirty journal papers, recorded five details for each one, rewrote every objective in the common notation, and grouped them into families. The limitations we recorded became our problem statements.</p>
+    <p><em>[Right card]</em> Phase two is the controlled comparison. For each family, we implement one representative objective using the same encoder, the same public data and the same training budget. Because everything except the training signal is fixed, any difference in the result can be traced to the objective. We then vary one main setting at a time, such as the margin or temperature, and evaluate each embedding. We repeat this until every family is tested, then compare the results and derive design principles.</p>
+    <p><em>[Bottom]</em> The input is the papers, public datasets and open-source tools; the output is a common framework, measured comparisons and design principles.</p>
+  </template>
+</section>
+
+<!-- ───────────── 11 · Flowchart ───────────── -->
+<section class="slide light" id="flowchart" data-presenter="Rohan (about 40 seconds)" aria-label="Slide 11: Flowchart of the proposed method">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <figure class="flow-figure">
+    <img src="../assets/flowchart.png" alt="Flowchart: Start; input journal articles, public datasets and open-source tools; select thirty articles; record details; rewrite objectives in one notation; group into families. Then for each family, for each setting value, train and evaluate, looping until no values are left and all families are tested; derive design principles and an evaluation protocol; End.">
+  </figure>
+  <h2 class="title title-flow">Flowchart of the proposed method</h2>
+  <div class="enter body flow-body">
+    <ol class="flow-steps">
+      <li class="card flow-step"><span class="dot c1">1</span><div><h3>Survey steps run once</h3><p>Select papers, record details, rewrite objectives, group into families</p></div></li>
+      <li class="card flow-step"><span class="dot c2">2</span><div><h3>Inner loop: each setting value</h3><p>Train with the next value, then measure geometry, accuracy and cost</p></div></li>
+      <li class="card flow-step"><span class="dot c3">3</span><div><h3>Outer loop: each family</h3><p>Repeat until all five families are tested</p></div></li>
+      <li class="card flow-step"><span class="dot c4">4</span><div><h3>Result</h3><p>Design principles and a reusable evaluation protocol</p></div></li>
+    </ol>
+  </div>
+  <template class="notes">
+    <p>This flowchart shows the same method visually.</p>
+    <p><em>[Point down the left side]</em> The first four boxes are the survey steps, which run once.</p>
+    <p>Then there are two loops. The inner loop goes through each value of a setting: we train the embedding with that value and evaluate it, until no values are left. The outer loop moves to the next family of objectives, until all five families have been tested.</p>
+    <p>When both loops finish, we derive the design principles and the evaluation protocol, and the process ends.</p>
+    <p>That completes the methodology. I will now hand over to Vankadari, who will discuss the advantages, applications and future scope.</p>
+  </template>
+</section>
+
+<!-- ───────────── 12 · Advantages ───────────── -->
+<section class="slide light" id="advantages" data-presenter="Vankadari (about 1 minute)" aria-label="Slide 12: What the approach offers, and where it is limited">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">What the approach offers, and where it is limited</h2>
+  <div class="enter body grid-2">
+    <article class="card proscons">
+      <h3 class="pc-head pc-pro">Advantages</h3>
+      <ul class="bullets">
+        <li><strong>Shared framework:</strong> methods from different fields become comparable</li>
+        <li><strong>Traceable results:</strong> gains are linked to the training signal</li>
+        <li><strong>Fuller picture:</strong> quality and cost reported together</li>
+        <li><strong>Reproducible:</strong> open-source tools, public datasets</li>
+        <li><strong>Practical guidance</strong> for choosing an objective</li>
+      </ul>
+    </article>
+    <article class="card proscons">
+      <h3 class="pc-head pc-con">Disadvantages</h3>
+      <ul class="bullets">
+        <li><strong>Limited coverage:</strong> 30 papers, no conference papers</li>
+        <li><strong>Simplification:</strong> one notation may hide practical details</li>
+        <li><strong>Possible bias:</strong> one setup may favour some families</li>
+        <li><strong>Small scale:</strong> may not match industry-scale behaviour</li>
+        <li><strong>Large pre-trained models</strong> are not covered</li>
+      </ul>
+    </article>
+  </div>
+  <template class="notes">
+    <p>Thank you, Rohan. Let us look at the strengths and weaknesses of our approach.</p>
+    <p><em>[Advantages]</em> First, a shared framework: writing all thirty objectives in one notation lets an idea from graphs, speech or faces be recognised and reused elsewhere. Second, traceable results: because we fix everything except the training signal, an improvement can be traced to its source. Third, we report intrinsic quality and cost alongside accuracy. Fourth, using open-source tools and public data makes every result reproducible. And fifth, the design principles give practical guidance.</p>
+    <p><em>[Disadvantages]</em> We are also honest about the limits. Thirty papers cannot cover the whole field, and we left out conference papers. One notation can hide practical details like sampling tricks. A single encoder and budget may suit some families better than others. Small experiments may not reflect industry scale. And large pre-trained transformer embeddings are not covered by our survey.</p>
+  </template>
+</section>
+
+<!-- ───────────── 13 · Applications ───────────── -->
+<section class="slide light" id="applications" data-presenter="Vankadari (about 50 seconds)" aria-label="Slide 13: Where vector embeddings are used">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Where vector embeddings are used</h2>
+  <div class="enter body">
+    <ol class="apps">
+      <li class="card app"><span class="dot c1">1</span><h3>Faces</h3><p>Verification, identification, expressions</p><p class="cite">[14], [15], [16], [20]</p></li>
+      <li class="card app"><span class="dot c2">2</span><h3>Cross-modal search</h3><p>Find images with text, and text with images</p><p class="cite">[8], [9], [12]</p></li>
+      <li class="card app"><span class="dot c3">3</span><h3>Speech</h3><p>Self-supervised representations for recognition</p><p class="cite">[10]</p></li>
+      <li class="card app"><span class="dot c4">4</span><h3>Similarity search</h3><p>Billion-vector search, Web service clustering</p><p class="cite">[11], [30]</p></li>
+      <li class="card app"><span class="dot c5">5</span><h3>Healthcare</h3><p>Medical images and health record prediction</p><p class="cite">[18], [19]</p></li>
+      <li class="card app"><span class="dot c6">6</span><h3>Text and language</h3><p>News classification, sentiment, word meaning</p><p class="cite">[22]–[24], [26], [28]</p></li>
+      <li class="card app"><span class="dot c1">7</span><h3>Graphs and knowledge</h3><p>Social networks, knowledge graph completion</p><p class="cite">[13], [25], [29]</p></li>
+      <li class="card app"><span class="dot c2">8</span><h3>Remote sensing</h3><p>Hyperspectral images, sensor time series</p><p class="cite">[17], [21], [27]</p></li>
+    </ol>
+  </div>
+  <template class="notes">
+    <p>Vector embeddings are used across a wide range of real applications, and the papers we surveyed show eight of them.</p>
+    <p><em>[Sweep across the grid]</em> Face verification and expression recognition. Cross-modal search, such as finding images using a text query. Speech recognition. Large-scale similarity search and recommendation, where systems search through billions of vectors. Healthcare, including medical images and electronic health records. Text tasks like news classification and sentiment analysis. Graphs and knowledge bases, such as social networks. And remote sensing, including hyperspectral images and sensor time series.</p>
+    <p>In every one of these areas, someone has to choose a training objective, so the design principles from our work apply to all of them.</p>
+  </template>
+</section>
+
+<!-- ───────────── 14 · Future ───────────── -->
+<section class="slide light" id="future" data-presenter="Vankadari (about 1 minute)" aria-label="Slide 14: Future scope and conclusion">
+  <img class="logo" src="../assets/rvu-logo-indigo.png" alt="RV University">
+  <h2 class="title">Future scope and conclusion</h2>
+  <div class="enter body split split-even">
+    <ol class="future">
+      <li class="card prob"><span class="dot c2">1</span><div><h3>Larger, more varied data</h3><p>multilingual text, multivariate time series, larger graphs</p></div></li>
+      <li class="card prob"><span class="dot c3">2</span><div><h3>Large pre-trained models</h3><p>test whether the same families explain transformer embeddings</p></div></li>
+      <li class="card prob"><span class="dot c4">3</span><div><h3>A shared benchmark</h3><p>for embedding quality, bias and cost</p></div></li>
+      <li class="card prob"><span class="dot c5">4</span><div><h3>Interpretability and bias</h3><p>for high-stakes uses such as clinical decisions</p></div></li>
+    </ol>
+    <div class="card panel-dark">
+      <h3 class="panel-label">Conclusion</h3>
+      <p class="panel-statement">Thirty methods that look unrelated share one structure, and the training signal largely decides what an embedding represents.</p>
+      <p class="panel-support">Our framework, controlled comparison and evaluation protocol turn that finding into practical guidance for choosing a training objective.</p>
+    </div>
+  </div>
+  <template class="notes">
+    <p>Looking ahead, there are four directions for future work.</p>
+    <p>First, moving from small benchmarks to larger and more varied data, such as multilingual text and larger graphs, with repeated runs and statistical tests.</p>
+    <p>Second, extending the framework to large pre-trained transformer models, which are now used widely, for example in retrieval-augmented systems.</p>
+    <p>Third, creating a shared benchmark for embeddings, so that results from different groups can be compared directly.</p>
+    <p>And fourth, studying interpretability and bias, which matter for high-stakes uses like clinical decision support.</p>
+    <p><em>[Conclusion box]</em> To conclude: we examined thirty journal studies and found that methods which look unrelated share one structure, an encoder, a similarity function and a rule for which pairs are close. The choice of training signal largely decides what an embedding represents, yet it is rarely tested on its own. Our framework, controlled comparison and evaluation protocol are designed to turn that finding into practical guidance.</p>
+  </template>
+</section>
+
+<!-- ───────────── 15 · Thanks ───────────── -->
+<section class="slide dark" id="thanks" data-presenter="Vankadari (about 15 seconds), then all four take questions" aria-label="Slide 15: Thank you">
+  <img class="logo logo-lg" src="../assets/rvu-logo-white.png" alt="RV University">
+  <div class="enter cover">
+    <h2 class="thanks-title">Thank you</h2>
+    <p class="cover-sub">SIDT · CS1929 · Group 15</p>
+    <dl class="thanks-team">
+      <div><dt>Dibyanishant Sharma Sarker</dt><dd>2RUA26CSE0034</dd></div>
+      <div><dt>Shamit S Dev</dt><dd>2RUA26CSE0120</dd></div>
+      <div><dt>Rohan K Sahoo</dt><dd>2RUA26CSE0102</dd></div>
+      <div><dt>Vankadari Partha Sai</dt><dd>2RUA26CSE0145</dd></div>
+    </dl>
+    <p class="cover-meta">Faculty In-charge: Dr. Prasad M, Assistant Professor, School of Engineering, RV University, Mysuru</p>
+  </div>
+  <template class="notes">
+    <p>Thank you for listening.</p>
+    <p><em>[Tip for questions]</em> Answer questions on the part you presented:</p>
+    <ul>
+      <li><strong>Dibyanishant:</strong> what embeddings are, why the objective matters.</li>
+      <li><strong>Shamit:</strong> how papers were selected, the notation, the five families.</li>
+      <li><strong>Rohan:</strong> the problems, the research gap, the methodology and flowchart.</li>
+      <li><strong>Vankadari:</strong> advantages, applications, future scope.</li>
+    </ul>
+    <p><strong>Likely questions and short answers:</strong></p>
+    <ul>
+      <li><strong>Why only journal papers?</strong> To ensure peer-reviewed, indexed sources, one per journal for variety.</li>
+      <li><strong>What is a training signal?</strong> The thing that decides which pairs should be close: the input itself, a masked part, a label, a graph neighbour, and so on.</li>
+      <li><strong>Have you run the experiments?</strong> Phase 1, the survey, is complete; Phase 2, the controlled comparison, is the proposed next stage.</li>
+      <li><strong>Why does it matter?</strong> Choosing the wrong objective gives embeddings that encode the wrong features for the task.</li>
+    </ul>
+  </template>
+</section>
+
+</div>
+</main>
+
+<!-- Speaker notes: hidden until N is pressed -->
+<aside class="notes-panel" id="notes" hidden aria-label="Speaker notes">
+  <header class="notes-head">
+    <p class="notes-meta"><span id="notes-slide"></span> · <span id="notes-presenter"></span></p>
+    <p class="notes-next" id="notes-next"></p>
+    <p class="notes-keys">N hides notes · P opens the presenter window</p>
+  </header>
+  <div class="notes-body" id="notes-body"></div>
+</aside>
+
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script src="script.js"></script>
+<script src="demos.js"></script>
+</body>
+</html>

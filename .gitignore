@@ -1,0 +1,25 @@
+# Dependencies (reinstall with: cd hero && npm install)
+node_modules/
+
+# Local Claude Code config and vendored skills (private settings, large)
+.claude/
+
+# Tool caches
+.impeccable/*.cache.json
+hero/.impeccable/
+
+# Build outputs that are sent separately
+hero-site.zip
+
+# Machine-local tool settings
+*.local.json
+
+# Never publish: report PDFs, references, staging and local working folders
+*.pdf
+reference/
+github-ready/
+Claude outputs/
+hero-shots/
+explore/
+.impeccable/
+hero/shots/

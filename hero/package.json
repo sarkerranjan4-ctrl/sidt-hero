@@ -1,0 +1,22 @@
+{
+  "name": "sidt-hero",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node build.mjs",
+    "poster": "node shoot.cjs poster",
+    "shots": "node shoot.cjs",
+    "audit": "node audit.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "playwright-core": "^1.49.1",
+    "three": "^0.170.0"
+  },
+  "private": true
+}
